@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efrata 💛</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* Slide styling */
+.slide {
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  position:relative;
+}
+
+/* Text */
+h1 { color:#ff2d55; font-size:28px; margin-bottom:10px; }
+p { font-size:16px; color:#444; margin:5px 0; }
+
+/* Buttons */
+button {
+  padding:16px 24px;
+  margin:10px;
+  border:none;
+  border-radius:14px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:10;
+  touch-action: manipulation;
+}
+#yesBtn { background:#ff2d55; color:white; }
+#noBtn { background:#ddd; color:#333; position:absolute; }
+
+/* Minion */
+.minionGif{
+  width:140px; border-radius:15px; margin:10px;
+  animation:bounce 1s infinite alternate;
+}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+
+/* Floating hearts/flowers/petals */
+.floating{ position:absolute; bottom:-50px; font-size:24px; animation:rise 5s linear infinite; opacity:0.7;}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0.7}100%{transform:translateY(-120vh) scale(1.5);opacity:0;}}
+
+/* Confetti */
+.confetti{ position:absolute;width:10px;height:10px; top:-10px; animation:fall 3s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+
+/* Popup */
+.popup{ position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:999; display:none;}
+.popupContent{ background:white; padding:20px; border-radius:20px; max-width:500px; width:90%; text-align:left; max-height:80vh; overflow-y:auto; }
+.popupContent h2{color:#ff2d55; text-align:center;}
+.closeBtn{ margin-top:15px; background:#ff2d55; color:white; width:100%; padding:10px; border:none; border-radius:10px; }
+.letterText{ font-size:16px; line-height:1.5; color:#333; }
+#typing{ font-size:17px; font-weight:bold; min-height:25px; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1">
+  <h1>Hey Efrata 💛</h1>
+  <p>Click below to open your Valentine 💌</p>
+  <img class="minionGif" src="https://media.tenor.com/ZbYp5ZJ3bH0AAAAC/minions-love.gif" onclick="minionDance(this)">
+  <button id="openBtn">Open 💛</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+  <h1>Will you be my Valentine? 💘</h1>
+  <div id="questionText"></div>
+  <div style="position:relative; width:100%; height:200px;">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+  <h1>💌 A Message For You 💌</h1>
+  <div id="typing"></div>
+  <button id="letterBtn">Read Full Love Letter ❤️</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="slide4">
+  <h1>YAYYYY 😍💖</h1>
+  <p>Efrata, you are my forever Valentine ❤️</p>
+  <button onclick="alert('Come here my love 😘💛')">Claim your hug 😘</button>
+</div>
+
+<!-- Love Letter Popup -->
+<div id="popup" class="popup">
+  <div class="popupContent">
+    <h2>💌 My Love Letter To You</h2>
+    <div class="letterText">
+      <b>My beautiful Efrata,</b><br><br>
+      From the moment you came into my life, everything changed. You are my peace, my joy, my home. ❤️<br><br>
+      I love your smile, your voice, your heart. You make my life better every single day. You are my forever Valentine.<br><br>
+      I choose you every day, and I will never stop loving you. 💛<br><br>
+      <b>Forever yours,</b><br><b>Your Husband 😘</b>
+    </div>
+    <button id="closePopup" class="closeBtn">Close ❤️</button>
+  </div>
+</div>
+
+<script>
+// Scroll to slide
+function scrollToSlide(slideId){
+  document.getElementById(slideId).scrollIntoView({behavior:'smooth'});
+}
+
+// Slide 2 typing
+const questionText="Because you are the best thing that ever happened to me 💛✨";
+let qIndex=0;
+function typeQuestion(){
+  if(qIndex<questionText.length){
+    document.getElementById('questionText').innerHTML+=questionText.charAt(qIndex);
+    qIndex++;
+    setTimeout(typeQuestion,40);
+  }
+}
+typeQuestion();
+
+// Buttons
+const openBtn=document.getElementById('openBtn');
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+
+openBtn.addEventListener('click',()=>scrollToSlide('slide2'));
+openBtn.addEventListener('touchstart',()=>scrollToSlide('slide2'));
+
+yesBtn.addEventListener('click',()=>{scrollToSlide('slide3'); typeLetterPreview();});
+yesBtn.addEventListener('touchstart',()=>{scrollToSlide('slide3'); typeLetterPreview();});
+
+// NO button moving
+function moveNo(){
+  const maxX=window.innerWidth-80;
+  const maxY=150;
+  noBtn.style.left=Math.random()*maxX+'px';
+  noBtn.style.top=Math.random()*maxY+'px';
+}
+noBtn.addEventListener('click', moveNo);
+noBtn.addEventListener('touchstart', moveNo);
+
+// Typing love letter
+const typingText="Efrata… I just want you to know I love you so much. You make my world brighter, my heart calmer, and my life better every day 💖";
+let i=0;
+function typeLetterPreview(){
+  if(i<typingText.length){
+    document.getElementById("typing").innerHTML+=typingText.charAt(i);
+    i++;
+    setTimeout(typeLetterPreview,35);
+  }
+}
+
+// Popup
+const popup=document.getElementById("popup");
+const letterBtn=document.getElementById("letterBtn");
+const closePopup=document.getElementById("closePopup");
+
+letterBtn.addEventListener('click', ()=>popup.style.display='flex');
+letterBtn.addEventListener('touchstart', ()=>popup.style.display='flex');
+closePopup.addEventListener('click', ()=>{
+  popup.style.display='none';
+  scrollToSlide('slide4');
+  launchConfetti();
+});
+closePopup.addEventListener('touchstart', ()=>{
+  popup.style.display='none';
+  scrollToSlide('slide4');
+  launchConfetti();
+});
+
+// Floating hearts/flowers
+const flowers=["🌹","💐","🌸","🌷"];
+function floatingElement(char){
+  const f=document.createElement("div");
+  f.classList.add("floating");
+  f.innerHTML=char;
+  f.style.left=Math.random()*90+"vw";
+  f.style.fontSize=(Math.random()*20+14)+"px";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),5000);
+}
+setInterval(()=>floatingElement("💖"),600);
+setInterval(()=>floatingElement(flowers[Math.floor(Math.random()*flowers.length)]),800);
+
+// Confetti
+function launchConfetti(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// Minion wiggle
+function minionDance(img){
+  img.style.transition="transform 0.2s";
+  img.style.transform="rotate(20deg)";
+  setTimeout(()=>{img.style.transform="rotate(-20deg)";},200);
+  setTimeout(()=>{img.style.transform="rotate(0deg)";},400);
+}
+
+// Mobile tap hearts
+document.addEventListener('touchstart', e=>{
+  const h=document.createElement("div");
+  h.classList.add("floating");
+  h.innerHTML="💖";
+  h.style.left=e.touches[0].clientX+"px";
+  h.style.top=e.touches[0].clientY+"px";
+  h.style.fontSize="18px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
+});
+</script>
+</body>
+</html>
